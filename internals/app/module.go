@@ -6,6 +6,7 @@ import (
 	"go.uber.org/fx"
 
 	"queue-service/internals/app/controllers"
+	"queue-service/internals/app/services"
 )
 
 func Module() fx.Option {
@@ -13,7 +14,11 @@ func Module() fx.Option {
 		fx.Invoke(controllers.QueueController{}.Register),
 	}
 
-	options := slices.Concat(controllers)
+	services := []fx.Option{
+		fx.Provide(services.NewQueueService),
+	}
+
+	options := slices.Concat(controllers, services)
 
 	return fx.Module("internals", options...)
 }

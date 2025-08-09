@@ -3,14 +3,22 @@ package httpserver
 import (
 	"github.com/labstack/echo/v4"
 	"go.uber.org/fx"
+	"go.uber.org/zap"
 )
 
 func Module() fx.Option {
 	return fx.Module("httpserver",
 		fx.Provide(echo.New),
-		fx.Invoke(func(server *echo.Echo) {
+		fx.Provide(newValidation),
+		fx.Invoke(func(server *echo.Echo, validator *customValidator, logger *zap.Logger) {
+			server.Validator = validator
+
 			go func() {
-				server.Start(":8080")
+				err := server.Start(":8080")
+
+				if err != nil {
+					logger.Panic("error to start httpserver", zap.Error(err))
+				}
 			}()
 		}),
 	)
