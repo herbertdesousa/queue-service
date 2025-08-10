@@ -5,8 +5,8 @@ type Queue struct {
 	Name string
 }
 
-func NewQueue(id string, name string) *Queue {
-	return &Queue{
+func NewQueue(id string, name string) Queue {
+	return Queue{
 		ID:   id,
 		Name: name,
 	}
