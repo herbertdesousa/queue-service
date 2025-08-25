@@ -1,8 +1,1 @@
-{
-  "queues": [
-    {
-      "id": "123",
-      "name": "my-new-queue"
-    }
-  ]
-}
+{"queues":[]}
